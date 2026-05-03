@@ -5,6 +5,8 @@ const app= express();
 const db = require('./utils/db-connection');
 
 const studentRoutes = require('./routes/studentRoutes')
+const courseRoutes=require('./routes/courseRoutes')
+
 const studentModel = require('./models/students')
 
 require('./models')
@@ -17,6 +19,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/students',studentRoutes);
+app.use('/courses',courseRoutes);
 
 db.sync({force:true})
 .then(()=>{
